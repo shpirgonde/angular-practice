@@ -1,8 +1,11 @@
+// 1. Import your modular scrollbar styles at the very top of the file
+@forward 'scrollbar';
+
 *,
 *::before,
 *::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-   // outline: 1px solid red;
+    // outline: 1px solid red;
 }

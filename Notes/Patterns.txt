@@ -40,3 +40,121 @@ export class UserListComponent {
       });
   }
 }
+
+// With debounceTime(400),distinctUntilChanged(),switchMap
+
+export class UserListComponent {
+  private http = inject(HttpClient);
+
+  loading = signal(false);
+  users = signal<User[]>([]);
+  error = signal<string | null>(null);
+
+  searchControl = new FormControl('', {
+    nonNullable: true
+  });
+
+  private setupSearch = this.initSearch();
+
+  private initSearch() {
+    this.searchControl.valueChanges
+      .pipe(
+        debounceTime(400),
+        distinctUntilChanged(),
+
+        switchMap((term) => {
+          this.loading.set(true);
+          this.error.set(null);
+
+          return this.http.get<User[]>(
+            `/api/users?search=${term}`
+          );
+        })
+      )
+      .subscribe({
+        next: (users) => {
+          this.users.set(users);
+          this.loading.set(false);
+        },
+
+        error: (err) => {
+          this.error.set(err.message);
+          this.loading.set(false);
+        }
+      });
+  }
+}
+
+
+//Unsubscribe properly → store subscription + DestroyRef
+
+private destroyRef = inject(DestroyRef);
+
+private initSearch() {
+  this.searchControl.valueChanges
+    .pipe(
+      debounceTime(400),
+      distinctUntilChanged(),
+
+      switchMap((term) => {
+        this.loading.set(true);
+
+        return this.http
+          .get<User[]>(`/api/users?search=${term}`)
+          .pipe(
+            finalize(() => {
+              this.loading.set(false);
+            })
+          );
+      }),
+
+      takeUntilDestroyed(this.destroyRef)
+    )
+    .subscribe({
+      next: (users) => {
+        this.users.set(users);
+      },
+
+      error: (err) => {
+        this.error.set(err.message);
+      }
+    });
+}
+
+
+//Improved Redablity
+
+private destroyRef = inject(DestroyRef);
+
+private setupSearch = this.initSearch();
+
+private initSearch() {
+  this.searchControl.valueChanges
+    .pipe(
+      debounceTime(400),
+      distinctUntilChanged(),
+      switchMap((term) => this.searchUsers(term)),
+      takeUntilDestroyed(this.destroyRef)
+    )
+    .subscribe({
+      next: (users) => this.users.set(users),
+
+      error: (err) =>
+        this.error.set(
+          err.message || 'An error occurred'
+        )
+    });
+}
+
+private searchUsers(term: string) {
+  this.loading.set(true);
+  this.error.set(null);
+
+  return this.http
+    .get<User[]>(`/api/users?search=${term}`)
+    .pipe(
+      finalize(() => {
+        this.loading.set(false);
+      })
+    );
+}

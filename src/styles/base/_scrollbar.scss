@@ -1,0 +1,60 @@
+/* ==========================================================================
+   2. Modern WebKit Engine (Chrome, Safari, Edge, Opera)
+   ========================================================================== */
+/* By wrapping this inside an explicit selector check, we isolate Chrome.
+   No "!important" is needed because native selectors cleanly handle layout cascade. */
+@supports selector(::-webkit-scrollbar) {
+
+    html,
+    body,
+    * {
+        /* Force standard settings to auto so Chrome ignores them and uses WebKit pseudo-elements */
+        scrollbar-width: auto;
+        scrollbar-color: auto;
+    }
+
+    ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        /* Vibrant Electric Tech Blue */
+        background-color: #d2d9dc;
+        border-radius: 20px;
+
+        /* The floating padding gap effect */
+        border: 3px solid transparent;
+        background-clip: padding-box;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        /* Deepens sharply to a premium deep cyan/blue on hover */
+        background-color: #9b90c2;
+    }
+
+    ::-webkit-scrollbar-thumb:active {
+        /* Active dark state while dragging */
+        background-color: #656fdf;
+    }
+}
+
+/* ==========================================================================
+   3. Gecko Engine (Mozilla Firefox)
+   ========================================================================== */
+/* The "not selector" rule ensures Chrome skips this block entirely, 
+   preventing it from dropping the custom layout rules above. */
+@supports (scrollbar-width: thin) and (not selector(::-webkit-scrollbar)) {
+
+    html,
+    body,
+    * {
+        scrollbar-width: thin;
+        /* Firefox Thumb Color (Vibrant Blue) | Track Color (Transparent) */
+        scrollbar-color: #00b4ff transparent;
+    }
+}
