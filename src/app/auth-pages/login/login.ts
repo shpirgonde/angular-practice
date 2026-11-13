@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Toaster } from "../../shared/components/toaster/toaster";
 import { ToasterService } from '../../shared/services/toaster.service';
 import { RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -13,6 +14,7 @@ import { RouterLink } from '@angular/router';
 })
 export class Login {
   private toasterService = inject(ToasterService);
+  private router = inject(Router);
 
   //Reference the modal Component via viewChild
   // modal = viewChild(Statusmodal)
@@ -26,7 +28,8 @@ export class Login {
 
     if (isSuccess) {
       //this.statusMessage.set('Login successful!');
-      this.toasterService.success('Success', 'This is a success message')
+      this.toasterService.success('Success', 'This is a success message');
+      this.router.navigate(['/app/dashboard']);
     }
     else {
       //this.statusMessage.set('Error: Invalid credentials. Please try again.');
