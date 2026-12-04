@@ -14,3 +14,4 @@
 11.Use css/scss variables for input style numbers
 12.Vertical pop up stepper
 13.Using angular Signal for Angular change detection for drag-and-drop and heavy calculations, then sync results back to Angular on demand, with safe cleanup.
+14.Framework independant : select dropdown and calendar

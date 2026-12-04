@@ -1,7 +1,26 @@
 <aside class="sidebar">
-    <nav>
+    <!-- <nav>
         <a routerLink="dashboard" routerLinkActive="active">Dashboard</a>
         <a routerLink="reactive-form" routerLinkActive="active">reactive-form</a>
-        <!-- <a routerLink = "dashboard">Dashboard</a> -->
-    </nav>
+        <a routerLink = "dashboard">Dashboard</a>
+    </nav> -->
+
+    <div class="logo-container">
+        <button class="logo"></button>
+        <div class="logo-tex"></div>
+        <button class="btn-close"></button>
+    </div>
+
+    <div class="sidebar-nav">
+        @for(data of navData;track data.navid;){
+        <div class="sidebar-nav-item">
+            <a href="" class="sidebar-nav-link" [routerLink]="[data.routerlink]">
+                <fa-icon class="sidebar-link-icon" [icon]="data.icon"></fa-icon>
+                @if(collapsed){
+                <span class="sidebar-link-text">{{data.label}}</span>
+                }
+            </a>
+        </div>
+        }
+    </div>
 </aside>

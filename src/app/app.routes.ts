@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { MainLayout } from './layout/main-layout/main-layout';
-import { Dashboard } from './pages/dashboard/dashboard';
 import { ReactiveForm } from './pages/forms/reactive-form/reactive-form';
+import { Dashboard } from './layout/main-layout/dashboard/dashboard';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'login', pathMatch: 'full' },
