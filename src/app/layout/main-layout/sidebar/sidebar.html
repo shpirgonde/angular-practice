@@ -1,4 +1,4 @@
-<aside class="sidebar">
+<aside class="sidebar" [class.sidebar-collapsed]="collapsed()">
     <!-- <nav>
         <a routerLink="dashboard" routerLinkActive="active">Dashboard</a>
         <a routerLink="reactive-form" routerLinkActive="active">reactive-form</a>
@@ -7,8 +7,10 @@
 
     <div class="logo-container">
         <button class="logo"></button>
-        <div class="logo-tex"></div>
-        <button class="btn-close"></button>
+        @if(collapsed()){
+        <div class="logo-text">Angular</div>
+        <button class="btn-close"><fa-icon [icon]="faXmark"/></button>
+        }
     </div>
 
     <div class="sidebar-nav">
@@ -16,7 +18,7 @@
         <div class="sidebar-nav-item">
             <a href="" class="sidebar-nav-link" [routerLink]="[data.routerlink]">
                 <fa-icon class="sidebar-link-icon" [icon]="data.icon"></fa-icon>
-                @if(collapsed){
+                @if(collapsed()){
                 <span class="sidebar-link-text">{{data.label}}</span>
                 }
             </a>
