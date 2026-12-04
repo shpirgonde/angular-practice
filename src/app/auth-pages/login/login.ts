@@ -1,4 +1,4 @@
-import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, inject, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Statusmodal } from '../../shared/components/modals/statusmodal/statusmodal';
 import { FormsModule } from '@angular/forms';
 import { Toaster } from "../../shared/components/toaster/toaster";
@@ -10,6 +10,7 @@ import { Router } from '@angular/router';
   selector: 'app-login',
   imports: [RouterLink, Statusmodal, FormsModule, Toaster],
   templateUrl: './login.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './login.scss',
 })
 export class Login {
