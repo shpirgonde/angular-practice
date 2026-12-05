@@ -6,10 +6,10 @@
     </nav> -->
 
     <div class="logo-container">
-        <button class="logo">A</button>
+        <button class="logo" (click)="toggleCollapse()">A</button>
         @if(collapsed()){
         <div class="logo-text">Angular</div>
-        <button class="btn-close"><fa-icon class="fa-icon" [icon]="faXmark" /></button>
+        <button class="btn-close" (click) = "closeSidenav()"><fa-icon class="fa-icon" [icon]="faXmark" /></button>
         }
     </div>
 

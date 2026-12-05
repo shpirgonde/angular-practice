@@ -12,7 +12,15 @@ import { faXmark } from '@fortawesome/free-solid-svg-icons';
   styleUrl: './sidebar.scss',
 })
 export class Sidebar {
-  collapsed = signal(true);
+  collapsed = signal(false);
   navData = navBarData;
   faXmark = faXmark;
+
+  toggleCollapse(): void {
+    this.collapsed.update((value) => !value);
+  }
+
+  closeSidenav(): void {
+    this.collapsed.set(false);
+  }
 }
