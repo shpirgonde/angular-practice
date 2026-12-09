@@ -1,5 +1,5 @@
 
-// 1. Angular HTTP->Observable->signal pattern
+// 1. Angular HTTP->Observable->signal pattern 1
 
 import { Component, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
@@ -40,6 +40,93 @@ export class UserListComponent {
       });
   }
 }
+
+
+
+// 1. Angular get request HTTP->Observable->signal pattern using service 2
+
+export class UserListComponent implements OnInit {
+  private readonly userService = inject(UserService);
+  private readonly destroyRef = inject(DestroyRef);
+  private activeRequest?: Subscription;
+
+  readonly loading = signal(false);
+  readonly users = signal<User[]>([]);
+  readonly error = signal<string | null>(null);
+
+  ngOnInit(): void {
+    this.loadUsers();
+  }
+
+  loadUsers(): void {
+    // 1. Aborts any in-flight browser HTTP request from a previous click
+    this.activeRequest?.unsubscribe();
+
+    this.loading.set(true);
+    this.error.set(null);
+
+    this.activeRequest = this.userService
+      .getActiveUsers()
+      .pipe(
+        // 2. Runs on success, error, OR unsubscribe (Block body: unused return value)
+        finalize(() => {
+          this.loading.set(false);
+        }),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe({
+        next: (users) => {
+          this.users.set(users);
+        },
+        error: (err: Error) => {
+          this.error.set(err.message || 'An error occurred');
+        },
+      });
+  }
+}
+
+//service.ts
+import { HttpClient } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
+
+// Raw shape returned by your backend API
+interface UserDto {
+  id: number;
+  firstName: string;
+  lastName: string;
+  isActive: boolean;
+}
+
+// Clean shape used by your Angular UI
+export interface User {
+  id: number;
+  fullName: string;
+}
+
+@Injectable({
+  providedIn: 'root',
+})
+export class UserService {
+  private readonly http = inject(HttpClient);
+
+  getActiveUsers(): Observable<User[]> {
+    return this.http.get<UserDto[]>('/api/users').pipe(
+      map((dtos) => this.mapActiveUsers(dtos)),
+    );
+  }
+
+  private mapActiveUsers(dtos: UserDto[]): User[] {
+    return dtos
+      .filter((dto) => dto.isActive)
+      .map((dto) => ({
+        id: dto.id,
+        fullName: `${dto.firstName} ${dto.lastName}`,
+      }));
+  }
+}
+
 
 // With debounceTime(400),distinctUntilChanged(),switchMap
 
@@ -158,3 +245,6 @@ private searchUsers(term: string) {
       })
     );
 }
+
+
+
