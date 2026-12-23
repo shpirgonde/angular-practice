@@ -9,14 +9,15 @@
         <button class="logo" (click)="toggleCollapse()">A</button>
         @if(collapsed()){
         <div class="logo-text">Angular</div>
-        <button class="btn-close" (click) = "closeSidenav()"><fa-icon class="fa-icon" [icon]="faXmark" /></button>
+        <button class="btn-close" (click)="closeSidenav()"><fa-icon class="fa-icon" [icon]="faXmark" /></button>
         }
     </div>
 
     <div class="sidebar-nav">
         @for(data of navData;track data.navid;){
         <div class="sidebar-nav-item">
-            <a href="" class="sidebar-nav-link" [routerLink]="[data.routerlink]">
+            <a href="" class="sidebar-nav-link" [routerLink]="[data.routerlink]" routerLinkActive="active"
+                [routerLinkActiveOptions]="{exact:true}">
                 <fa-icon class="sidebar-link-icon" [icon]="data.icon"></fa-icon>
                 @if(collapsed()){
                 <span class="sidebar-link-text">{{data.label}}</span>

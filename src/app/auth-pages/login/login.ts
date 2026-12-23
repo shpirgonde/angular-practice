@@ -30,7 +30,7 @@ export class Login {
     if (isSuccess) {
       //this.statusMessage.set('Login successful!');
       this.toasterService.success('Success', 'This is a success message');
-      this.router.navigate(['/app/dashboard']);
+      this.router.navigate(['/home']);
     }
     else {
       //this.statusMessage.set('Error: Invalid credentials. Please try again.');

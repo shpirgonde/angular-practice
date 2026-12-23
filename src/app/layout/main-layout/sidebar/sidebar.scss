@@ -104,3 +104,12 @@
         }
     }
 }
+
+.active {
+    background-color: #fff;
+
+    .sidebar-link-icon,
+    .sidebar-link-text {
+        color: #000; 
+    }
+}

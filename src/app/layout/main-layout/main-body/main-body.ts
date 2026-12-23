@@ -1,0 +1,25 @@
+import { Component, input } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+
+@Component({
+  selector: 'app-main-body',
+  styleUrl: './main-body.scss',
+  templateUrl: './main-body.html',
+  imports: [RouterOutlet],
+})
+export class MainBody {
+
+  collapsed = input(false);
+  screenWidth = input(0);
+
+  getBodyclass(): string {
+    let styleClass = '';
+    if (this.collapsed() && this.screenWidth() > 768) {
+      styleClass = 'body-trimmed';
+    }
+    else if (this.collapsed() && this.screenWidth() <= 768 && this.screenWidth() > 0) {
+      styleClass = 'body-md-screen';
+    }
+    return styleClass;
+  }
+}

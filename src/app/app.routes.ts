@@ -23,13 +23,16 @@ export const routes: Routes = [
     },
 
     {
-        path: 'app',
-        component: MainLayout,
+        path: 'home',
+        loadComponent: () => import('./layout/main-layout/main-layout').then(m => m.MainLayout),
         children: [
-            { path: 'dashboard', component: Dashboard },
-            { path: 'reactive-form', component: ReactiveForm },
-            { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
-
+            { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+            {
+                path: 'dashboard',
+                loadComponent: () =>
+                    import('./layout/main-layout/dashboard/dashboard').then(m => m.Dashboard)
+            }
         ]
+
     },
 ];
