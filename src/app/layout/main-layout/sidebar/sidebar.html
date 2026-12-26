@@ -9,21 +9,23 @@
         <button class="logo" (click)="toggleCollapse()">A</button>
         @if(isExpanded()){
         <div class="logo-text">Angular</div>
-        <button class="btn-close" (click)="closeSidenav()"><fa-icon class="fa-icon" [icon]="faXmark" /></button>
+        <button class="btn-close" (click)="closeSidenav()">
+            <i class="fa-icon fa-solid fa-xmark" area-hidden="true"></i>
+        </button>
         }
     </div>
 
-    <div class="sidebar-nav">
+    <ul class="sidebar-nav">
         @for(data of navData;track data.navid;){
-        <div class="sidebar-nav-item">
-            <a href="" class="sidebar-nav-link" [routerLink]="[data.routerlink]" routerLinkActive="active"
+        <li class="sidebar-nav-item">
+            <a  class="sidebar-nav-link" [routerLink]="[data.routerlink]" routerLinkActive="active"
                 [routerLinkActiveOptions]="{exact:true}">
-                <fa-icon class="sidebar-link-icon" [icon]="data.icon"></fa-icon>
+                <i class="sidebar-link-icon" [class]="data.icon"></i>
                 @if(isExpanded()){
                 <span class="sidebar-link-text">{{data.label}}</span>
                 }
             </a>
-        </div>
+        </li>
         }
-    </div>
+    </ul>
 </aside>

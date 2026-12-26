@@ -2,7 +2,7 @@
     @for(toast of toasts(); track toast.id){
     <div class="toast" [ngClass]="'toast--' + toast.type" animate.enter="toast-enter" animate.leave="toast-leave">
         <div class="toast__icon">
-            <fa-icon [icon]="getIcon(toast.type)"></fa-icon>
+            <i [class]="getIcon(toast.type)" aria-hidden="true"></i>
         </div>
         <div class="toast__content">
             <div class="toast__title">{{toast.title}}</div>

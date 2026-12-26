@@ -1,8 +1,6 @@
 import { Component, ChangeDetectionStrategy, signal, output } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { navBarData } from './nav-data';
-import { FaIconComponent } from '@fortawesome/angular-fontawesome';
-import { faXmark } from '@fortawesome/free-solid-svg-icons';
 
 interface SideNavToggle {
   screenWidth: number,
@@ -11,7 +9,7 @@ interface SideNavToggle {
 
 @Component({
   selector: 'app-sidebar',
-  imports: [RouterLink, RouterLinkActive, FaIconComponent],
+  imports: [RouterLink, RouterLinkActive],
   templateUrl: './sidebar.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './sidebar.scss',
@@ -23,7 +21,7 @@ export class Sidebar {
   isExpanded = signal(false);
   screenWidth = 0;
   navData = navBarData;
-  faXmark = faXmark;
+
 
   toggleCollapse(): void {
     this.isExpanded.update((value) => !value);

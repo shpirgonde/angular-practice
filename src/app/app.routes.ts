@@ -31,6 +31,11 @@ export const routes: Routes = [
                 path: 'dashboard',
                 loadComponent: () =>
                     import('./layout/main-layout/dashboard/dashboard').then(m => m.Dashboard)
+            },
+            {
+                path: 'products',
+                loadComponent: () =>
+                    import('./layout/main-layout/products/products').then(m => m.Products)
             }
         ]
 

@@ -1,20 +1,13 @@
 import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { NgClass } from '@angular/common';
-import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 
 
-import {
-  faCheckCircle,
-  faExclamationTriangle,
-  faTimesCircle,
-  faInfoCircle
-} from '@fortawesome/free-solid-svg-icons';
 import { Toast, ToasterService } from '../../services/toaster.service';
 
 
 @Component({
   selector: 'app-toaster',
-  imports: [NgClass, FontAwesomeModule],
+  imports: [NgClass],
   templateUrl: './toaster.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './toaster.scss',
@@ -33,10 +26,11 @@ export class Toaster {
 
   getIcon(type: string) {
     switch (type) {
-      case 'success': return faCheckCircle;
-      case 'error': return faTimesCircle;
-      case 'warning': return faExclamationTriangle;
-      default: return faInfoCircle;
+      case 'success': return 'fa-solid fa-circle-check';
+      case 'error': return 'fa-solid fa-circle-xmark';
+      case 'warning': return 'fa-solid fa-triangle-exclamation';
+      default:
+        return 'fa-solid fa-circle-info';
     }
   }
 }
