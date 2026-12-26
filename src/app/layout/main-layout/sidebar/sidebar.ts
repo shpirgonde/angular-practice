@@ -6,7 +6,7 @@ import { faXmark } from '@fortawesome/free-solid-svg-icons';
 
 interface SideNavToggle {
   screenWidth: number,
-  collapsed: boolean
+  isExpanded: boolean
 }
 
 @Component({
@@ -20,18 +20,18 @@ export class Sidebar {
 
   onToggleSideNav = output<SideNavToggle>();
 
-  collapsed = signal(false);
+  isExpanded = signal(false);
   screenWidth = 0;
   navData = navBarData;
   faXmark = faXmark;
 
   toggleCollapse(): void {
-    this.collapsed.update((value) => !value);
-    this.onToggleSideNav.emit({ collapsed: this.collapsed(), screenWidth: this.screenWidth })
+    this.isExpanded.update((value) => !value);
+    this.onToggleSideNav.emit({ isExpanded: this.isExpanded(), screenWidth: this.screenWidth })
   }
 
   closeSidenav(): void {
-    this.collapsed.set(false);
-    this.onToggleSideNav.emit({ collapsed: this.collapsed(), screenWidth: this.screenWidth })
+    this.isExpanded.set(false);
+    this.onToggleSideNav.emit({ isExpanded: this.isExpanded(), screenWidth: this.screenWidth })
   }
 }

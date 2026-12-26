@@ -1,4 +1,4 @@
-<aside class="sidebar" [class.sidebar-collapsed]="collapsed()">
+<aside class="sidebar" [class.sidebar-isExpanded]="isExpanded()">
     <!-- <nav>
         <a routerLink="dashboard" routerLinkActive="active">Dashboard</a>
         <a routerLink="reactive-form" routerLinkActive="active">reactive-form</a>
@@ -7,7 +7,7 @@
 
     <div class="logo-container">
         <button class="logo" (click)="toggleCollapse()">A</button>
-        @if(collapsed()){
+        @if(isExpanded()){
         <div class="logo-text">Angular</div>
         <button class="btn-close" (click)="closeSidenav()"><fa-icon class="fa-icon" [icon]="faXmark" /></button>
         }
@@ -19,7 +19,7 @@
             <a href="" class="sidebar-nav-link" [routerLink]="[data.routerlink]" routerLinkActive="active"
                 [routerLinkActiveOptions]="{exact:true}">
                 <fa-icon class="sidebar-link-icon" [icon]="data.icon"></fa-icon>
-                @if(collapsed()){
+                @if(isExpanded()){
                 <span class="sidebar-link-text">{{data.label}}</span>
                 }
             </a>

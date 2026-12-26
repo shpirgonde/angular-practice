@@ -9,15 +9,15 @@ import { RouterOutlet } from '@angular/router';
 })
 export class MainBody {
 
-  collapsed = input(false);
+  isExpanded = input(false);
   screenWidth = input(0);
 
   getBodyclass(): string {
     let styleClass = '';
-    if (this.collapsed() && this.screenWidth() > 768) {
+    if (this.isExpanded() && this.screenWidth() > 768) {
       styleClass = 'body-trimmed';
     }
-    else if (this.collapsed() && this.screenWidth() <= 768 && this.screenWidth() > 0) {
+    else if (this.isExpanded() && this.screenWidth() <= 768 && this.screenWidth() > 0) {
       styleClass = 'body-md-screen';
     }
     return styleClass;
