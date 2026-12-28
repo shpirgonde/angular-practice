@@ -1,7 +1,5 @@
 import { Routes } from '@angular/router';
-import { MainLayout } from './layout/main-layout/main-layout';
-import { ReactiveForm } from './pages/forms/reactive-form/reactive-form';
-import { Dashboard } from './layout/main-layout/dashboard/dashboard';
+
 
 export const routes: Routes = [
     { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -24,18 +22,18 @@ export const routes: Routes = [
 
     {
         path: 'home',
-        loadComponent: () => import('./layout/main-layout/main-layout').then(m => m.MainLayout),
+        loadComponent: () => import('./main-layout/main-layout').then(m => m.MainLayout),
         children: [
             { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
             {
                 path: 'dashboard',
                 loadComponent: () =>
-                    import('./layout/main-layout/dashboard/dashboard').then(m => m.Dashboard)
+                    import('./main-layout/body/dashboard/dashboard').then(m => m.Dashboard)
             },
             {
                 path: 'products',
                 loadComponent: () =>
-                    import('./layout/main-layout/products/products').then(m => m.Products)
+                    import('./main-layout/body/products/products').then(m => m.Products)
             }
         ]
 

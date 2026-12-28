@@ -1,6 +1,6 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Sidebar } from './sidebar/sidebar';
-import { MainBody } from './main-body/main-body';
+import { MainBody } from './body/main-body';
 
 interface SideNavToggle {
   screenWidth: number,
