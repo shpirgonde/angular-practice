@@ -26,11 +26,11 @@ export class Toaster {
 
   getIcon(type: string) {
     switch (type) {
-      case 'success': return 'fa-solid fa-circle-check';
-      case 'error': return 'fa-solid fa-circle-xmark';
-      case 'warning': return 'fa-solid fa-triangle-exclamation';
+      case 'success': return 'bi bi-check-circle-fill';
+      case 'error': return 'bi bi-x-circle-fill';
+      case 'warning': return 'bi bi-exclamation-circle-fill';
       default:
-        return 'fa-solid fa-circle-info';
+        return 'bi bi-exclamation-circle-fill';
     }
   }
 }

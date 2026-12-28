@@ -2,43 +2,43 @@ export const navBarData = [
     {
         navid: '1',
         routerlink: 'dashboard',
-        icon: 'fa-solid fa-house',
+        icon: 'bi bi-house-door',
         label: 'Dashboard'
     },
     {
         navid: '2',
         routerlink: 'products',
-        icon: 'fa-solid fa-box-open',
+        icon: 'bi bi-box',
         label: 'Products'
     },
     {
         navid: '3',
         routerlink: 'statistics',
-        icon: 'fa-solid fa-chart-bar',
+        icon: 'bi bi-bar-chart-line',
         label: 'Statistics'
     },
     {
         navid: '4',
         routerlink: 'coupen',
-        icon: 'fa-solid fa-tag',
+        icon: 'bi bi-tag',
         label: 'Coupens'
     },
     {
         navid: '5',
         routerlink: 'pages',
-        icon: 'fa-solid fa-file',
+        icon: 'bi bi-file-earmark',
         label: 'Pages'
     },
     {
         navid: '6',
         routerlink: 'media',
-        icon: 'fa-solid fa-camera',
+        icon: 'bi bi-camera',
         label: 'Media'
     },
     {
         navid: '7',
         routerlink: 'settings',
-        icon: 'fa-solid fa-gear',
+        icon: 'bi bi-gear',
         label: 'Settings'
     },
 ];
